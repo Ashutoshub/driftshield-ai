@@ -1,0 +1,9 @@
+{
+    "timestamp": "2026-06-20T16:24:19.645941",
+    "error_detected": "Exception in get_app_weather: 'temp_c'\nTraceback (most recent call last):\n  File \"C:\\Users\\BIT\\Desktop\\driftshield-ai\\app\\main.py\", line 61, in get_app_weather\n    data = integration_module.get_weather(base_url)\n  File \"C:\\Users\\BIT\\Desktop\\driftshield-ai\\app\\integration.py\", line 15, in get_weather\n    \"celsius\": data[\"temp_c\"],\n               ~~~~^^^^^^^^^^\nKeyError: 'temp_c'\n\n",
+    "file_patched": "app/integration.py",
+    "patch_applied": true,
+    "diff": "--- app/integration.py (original)\n+++ app/integration.py (patched)\n@@ -11,8 +11,9 @@\n     data = response.json()\n     \n     # Original field mapping. This will fail under API schema drift.\n+    # Updated mapping according to the new API specification (Version 2.0.0)\n     return {\n-        \"celsius\": data[\"temp_c\"],\n-        \"summary\": data[\"condition\"],\n-        \"humidity_percent\": data[\"humidity\"]\n-    }\n+        \"celsius\": data[\"temperature\"][\"celsius\"],\n+        \"summary\": data[\"weather_status\"],\n+        \"humidity_percent\": data[\"humidity_percent\"]\n+    }",
+    "test_result": "Success",
+    "test_runner_output": "[Test Runner] Sending GET request to http://127.0.0.1:8000/app/weather...\n[Test Runner] Response Status Code: 200\n[Test Runner] Response Payload: {\n  \"status\": \"success\",\n  \"data\": {\n    \"celsius\": 22.5,\n    \"summary\": \"Sunny\",\n    \"humidity_percent\": 60\n  }\n}\n[Test Runner Success] All checks passed!"
+}

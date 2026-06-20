@@ -1,0 +1,9 @@
+2026-06-20 16:24:15,507 - ERROR - Exception in get_app_weather: 'temp_c'
+Traceback (most recent call last):
+  File "C:\Users\BIT\Desktop\driftshield-ai\app\main.py", line 61, in get_app_weather
+    data = integration_module.get_weather(base_url)
+  File "C:\Users\BIT\Desktop\driftshield-ai\app\integration.py", line 15, in get_weather
+    "celsius": data["temp_c"],
+               ~~~~^^^^^^^^^^
+KeyError: 'temp_c'
+
