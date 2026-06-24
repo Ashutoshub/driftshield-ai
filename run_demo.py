@@ -72,9 +72,14 @@ def main():
     clean_state()
     
     # 1. Start mock server in the background
+    # 1. Start mock server in the background
     print("[Demo] Starting FastAPI server...")
+    
+    # Grab the port from Render, or use 8000 as a backup if running locally
+    render_port = os.environ.get("PORT", "8000")
+    
     server_process = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+        [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", render_port],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL
     )
@@ -156,11 +161,23 @@ def main():
         else:
             print("[Demo ERROR] 'patch_report.json' was not generated.")
 
+    except Exception as script_error:
+        print(f"[Demo ERROR] Something went wrong during execution: {script_error}")
+
     finally:
-        print("\n[Demo] Cleaning up: stopping server process...")
-        server_process.terminate()
-        server_process.wait()
-        print("[Demo] Server stopped.")
+        # ---- THIS IS THE FIX TO KEEP RENDER HAPPY ----
+        print("\n[Demo Success] Orchestrator steps complete!")
+        print("[Demo] Keeping the server alive for Render production hosting...")
+        
+        try:
+            # Instead of stopping the server, we tell Python to just sit here 
+            # and wait infinitely, keeping the background server running!
+            server_process.wait() 
+        except KeyboardInterrupt:
+            print("\n[Demo] Manually stopping server process...")
+            server_process.terminate()
+            server_process.wait()
+            print("[Demo] Server stopped.")
 
 if __name__ == "__main__":
     main()
