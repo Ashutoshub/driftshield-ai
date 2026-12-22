@@ -3,7 +3,7 @@ import json
 import logging
 import traceback
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 import importlib
 import app.integration as integration_module
 
@@ -17,6 +17,13 @@ file_handler = logging.FileHandler("logs/error.log", encoding="utf-8")
 formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
 file_handler.setFormatter(formatter)
 logger.addHandler(file_handler)
+
+INDEX_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
+
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
+def index():
+    """Landing page for the public demo URL."""
+    return FileResponse(INDEX_PATH, media_type="text/html")
 
 @app.get("/api/external/weather")
 def external_weather():
