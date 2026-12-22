@@ -6,7 +6,7 @@
 [![Render](https://img.shields.io/badge/Render-Deployment-000000?style=for-the-badge&logo=render&logoColor=white)](https://render.com/)
 [![Live API](https://img.shields.io/badge/Live_API-Render-000000?style=for-the-badge&logo=render&logoColor=white)](https://driftshield-ai.onrender.com)
 
-**DriftShield AI** is an autonomous background monitoring and remediation engine designed to prevent silent breakage caused by third-party API drift and breaking schema updates. By combining automated log surveillance, documentation scraping, LLM-driven code repair, and sandbox integration testing, DriftShield AI automatically detects breaking changes, updates internal client functions, and opens GitHub pull requests with zero human intervention.
+**DriftShield AI** is an autonomous background monitoring and remediation engine designed to prevent silent breakage caused by third-party API drift and breaking schema updates. By combining automated log surveillance, documentation scraping, LLM-driven code repair, and sandbox integration testing, DriftShield AI automatically detects breaking changes, updates internal client functions, and writes a patch report with the diff and test result.
 
 ---
 
@@ -46,5 +46,5 @@
                                          |
                                          v
                +---------------------------------------------------+
-               |     Automated Git Branching & Pull Request (PR)    |
+               |        Patch Report with Diff & Test Result       |
                +---------------------------------------------------+
