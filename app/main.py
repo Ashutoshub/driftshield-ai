@@ -1,5 +1,7 @@
 import os
 import json
+import importlib.util
+from pathlib import Path
 import logging
 import traceback
 from fastapi import FastAPI, Request
@@ -64,6 +66,9 @@ def get_app_weather(request: Request):
     """
     base_url = str(request.base_url).rstrip("/")
     try:
+        # Python can reuse old bytecode if a patch lands within the same second
+        # and leaves the file the same size, so clear it before reloading.
+        Path(importlib.util.cache_from_source(integration_module.__file__)).unlink(missing_ok=True)
         importlib.reload(integration_module)
         data = integration_module.get_weather(base_url)
         return {"status": "success", "data": data}

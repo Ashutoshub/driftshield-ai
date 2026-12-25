@@ -200,10 +200,14 @@ def run_test():
             sys.exit(1)
             
         weather_data = data.get("data", {})
-        required_keys = ["celsius", "summary", "humidity_percent"]
-        for key in required_keys:
+        # The values the mock server sends, so empty or swapped fields fail too
+        expected = {"celsius": 22.5, "summary": "Sunny", "humidity_percent": 60}
+        for key, value in expected.items():
             if key not in weather_data:
                 print(f"[Test Runner Failed] Missing key '{key}' in weather data")
+                sys.exit(1)
+            if weather_data[key] != value:
+                print(f"[Test Runner Failed] '{key}' is {weather_data[key]!r}, expected {value!r}")
                 sys.exit(1)
                 
         print("[Test Runner Success] All checks passed!")
@@ -234,12 +238,18 @@ if __name__ == "__main__":
         
     test_success = (test_process.returncode == 0)
     
+    # Do not leave a patch in place if it failed verification
+    if not test_success:
+        print("[Agent] Patch failed verification. Restoring the original code...")
+        with open(integration_path, "w", encoding="utf-8") as f:
+            f.write(original_code)
+    
     # 7. Generate report
     report_data = {
         "timestamp": datetime.datetime.now().isoformat(),
         "error_detected": error_log,
         "file_patched": "app/integration.py",
-        "patch_applied": True,
+        "patch_applied": test_success,
         "diff": diff_text,
         "test_result": "Success" if test_success else "Failure",
         "test_runner_output": test_process.stdout.strip()
@@ -259,7 +269,7 @@ if __name__ == "__main__":
         print("[Agent] Patch remediation completed and verified successfully!")
         sys.exit(0)
     else:
-        print("[Agent ERROR] Remediation completed but verification tests failed!")
+        print("[Agent ERROR] Verification tests failed. The patch was not kept.")
         sys.exit(1)
 
 if __name__ == "__main__":

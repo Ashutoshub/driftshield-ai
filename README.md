@@ -1,8 +1,6 @@
 # DriftShield AI 🛡️ Autonomous API Drift Monitoring & Self-Healing Agent
 
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Render](https://img.shields.io/badge/Render-Deployment-000000?style=for-the-badge&logo=render&logoColor=white)](https://render.com/)
 [![Live API](https://img.shields.io/badge/Live_API-Render-000000?style=for-the-badge&logo=render&logoColor=white)](https://driftshield-ai.onrender.com)
 
